@@ -1,0 +1,24 @@
+{
+  "cv.title": "Portafoglio Professionale",
+  "cv.subtitle": "Sviluppatore Full Stack .NET & React",
+  "cv.loading": "Caricamento...",
+  "cv.skills": "Competenze Tecniche",
+  "cv.experience": "Esperienza Lavorativa",
+  "cv.projects": "Progetti Evidenziati",
+  "exp.title1": "Sviluppatore Senior .NET (Full Stack)",
+  "exp.company1": "Sviluppo Software Locale",
+  "exp.desc1": "Progettazione di architetture disaccoppiate ad alte prestazioni utilizzando ASP.NET Core Web API, Kestrel e PostgreSQL. Integrazione di SignalR per comunicazioni in tempo reale.",
+  "proj.chat.title": "AI ChatHub In Tempo Real",
+  "proj.chat.desc": "Applicazione di messaggistica con SignalR collegata a un modello di IA locale (Ollama). Implementa thread asincroni protetti con IServiceScopeFactory per evitare collisioni in PostgreSQL.",
+  "proj.dash.title": "Dashboard delle Metriche Commerciali",
+  "proj.dash.desc": "Grafici analitici mensili alimentati da raggruppamenti LINQ C# (.GroupBy). Pannello amministrativo interattivo che utilizza jQuery DataTables mappando record simultanei.",
+    "cv.languages": "Lingue",
+  "cv.architecture": "Architettura e Pattern",
+  "cv.infra": "Infrastruttura e DevOps",
+  "lang.es": "Spagnolo (Madrelingua)",
+  "lang.en": "Inglese (B2 - Professionale)",
+  "lang.it": "Italiano (A2 - Tecnico)",
+  "lang.de": "Tedesco (A1 - Iniziale)"
+}
+
+
