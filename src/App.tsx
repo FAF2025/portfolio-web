@@ -12,26 +12,21 @@ function App() {
     if (trackingToken) {
       localStorage.setItem('cv_tracker_token', trackingToken);
       
-      // Modificación exacta en tu src/App.tsx para conectar con TrackerController
-axios.post('https://localhost:7021/api/tracker/log', {
-  refParam: trackingToken // Enviamos la propiedad mapeando exactamente el DTO del backend
-})
-    //   axios.post('https://localhost:7021/api/analytics/track', {
-    //     token: trackingToken
-    //   })
-      .then(response => console.log('Tracking exitoso:', response.data))
-      .catch(error => console.error('Error tracking:', error));
+      axios.post('https://localhost:7021/api/tracker/log', {
+        refParam: trackingToken
+      })
+        .then(response => console.log('Tracking exitoso:', response.data))
+        .catch(error => console.error('Error tracking:', error));
      }
   }, [searchParams]);
 
   return (
     <div className="bg-light min-vh-100 d-flex flex-column" style={{ fontFamily: '"Segoe UI", Roboto, Helvetica, Arial, sans-serif' }}>
       
-      {/* BARRA DE NAVEGACIÓN Y SELECTOR DE IDIOMAS */}
       <nav className="navbar navbar-dark bg-dark shadow-sm py-3" style={{ borderBottom: '3px solid #0d6efd' }}>
         <div className="container">
           <span className="navbar-brand fw-bold text-uppercase" style={{ fontSize: '1.1rem', letterSpacing: '1px' }}>
-            <span className="text-primary">//</span> FullStack Portfolio
+            <span className="text-primary">//</span> Full Stack Portfolio
           </span>
           <div className="d-flex gap-1 bg-secondary bg-opacity-25 p-1 rounded border border-secondary border-opacity-50">
             {['es', 'en', 'it'].map((lang) => (
@@ -47,16 +42,13 @@ axios.post('https://localhost:7021/api/tracker/log', {
           </div>
         </div>
       </nav>
-      {/* 2. CONTENEDOR PRINCIPAL */}
       <div className="container my-5 flex-grow-1" style={{ maxWidth: '960px' }}>
         
-        {/* Encabezado Principal */}
         <header className="text-center mb-5 p-5 bg-white rounded shadow-sm border border-light" style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '4px', background: 'linear-gradient(90deg, #0d6efd 0%, #198754 100%)' }}></div>
-          <h1 className="display-4 fw-extrabold text-dark mb-2" style={{ letterSpacing: '-1px' }}>{t('cv.title')}</h1>
+          <h1 className="display-4 fw-extrabold text-dark mb-2" style={{ letterSpacing: '-1px' }}>Antonio Fabián Fazio</h1>
           <p className="lead text-primary fw-bold mb-4" style={{ fontSize: '1.25rem' }}>{t('cv.subtitle')}</p>
           
-                    {/* Botón de Descarga Física Especificando Formato Europass */}
           <div className="mt-3">
             <a href="/cv_europass.pdf" download="CV_Europass_FullStack_Developer.pdf" className="btn btn-success fw-bold px-4 py-2 shadow-sm d-inline-flex align-items-center gap-2" style={{ borderRadius: '8px' }}>
               <svg xmlns="http://w3.org" width="16" height="16" fill="currentColor" className="bi bi-file-earmark-pdf-fill" viewBox="0 0 16 16">
@@ -69,14 +61,11 @@ axios.post('https://localhost:7021/api/tracker/log', {
 
         </header>
 
-        {/* Grilla Asimétrica */}
         <div className="row g-4">
           
-          {/* COLUMNA IZQUIERDA: SIDEBAR TÉCNICA Y DE IDIOMAS */}
           <div className="col-12 col-md-4">
             <div className="card h-100 shadow-sm border-0 p-4 bg-white" style={{ borderRadius: '12px' }}>
               
-              {/* COMPETENCIAS TÉCNICAS CORE */}
               <div className="d-flex align-items-center gap-2 border-bottom pb-2 mb-3">
                 <div style={{ width: '6px', height: '14px', backgroundColor: '#0d6efd', borderRadius: '2px' }}></div>
                 <h3 className="h6 fw-bold text-dark text-uppercase m-0" style={{ letterSpacing: '0.5px', fontSize: '0.85rem' }}>{t('cv.skills')}</h3>
@@ -89,7 +78,6 @@ axios.post('https://localhost:7021/api/tracker/log', {
                 ))}
               </div>
 
-              {/* ARQUITECTURA Y PATRONES (Muestra criterio Senior) */}
               <div className="d-flex align-items-center gap-2 border-bottom pb-2 mb-3">
                 <div style={{ width: '6px', height: '14px', backgroundColor: '#6c757d', borderRadius: '2px' }}></div>
                 <h3 className="h6 fw-bold text-dark text-uppercase m-0" style={{ letterSpacing: '0.5px', fontSize: '0.85rem' }}>{t('cv.architecture')}</h3>
@@ -101,7 +89,6 @@ axios.post('https://localhost:7021/api/tracker/log', {
                 <li className="mb-2">✔ Programación Asíncrona Concurrente</li>
               </ul>
 
-              {/* INFRAESTRUCTURA */}
               <div className="d-flex align-items-center gap-2 border-bottom pb-2 mb-3">
                 <div style={{ width: '6px', height: '14px', backgroundColor: '#198754', borderRadius: '2px' }}></div>
                 <h3 className="h6 fw-bold text-dark text-uppercase m-0" style={{ letterSpacing: '0.5px', fontSize: '0.85rem' }}>{t('cv.infra')}</h3>
@@ -114,7 +101,6 @@ axios.post('https://localhost:7021/api/tracker/log', {
                 ))}
               </div>
 
-              {/* IDIOMAS CORREGIDOS (Tu configuración real para Torino) */}
               <div className="d-flex align-items-center gap-2 border-bottom pb-2 mb-3">
                 <div style={{ width: '6px', height: '14px', backgroundColor: '#ffc107', borderRadius: '2px' }}></div>
                 <h3 className="h6 fw-bold text-dark text-uppercase m-0" style={{ letterSpacing: '0.5px', fontSize: '0.85rem' }}>{t('cv.languages')}</h3>
@@ -128,10 +114,8 @@ axios.post('https://localhost:7021/api/tracker/log', {
             </div>
           </div>
 
-          {/* Columna Derecha: Experiencia y Proyectos */}
           <div className="col-12 col-md-8">
             
-            {/* Tarjeta de Experiencia */}
             <div className="card shadow-sm border-0 p-4 mb-4 bg-white" style={{ borderRadius: '12px' }}>
               <div className="d-flex align-items-center gap-2 border-bottom pb-3 mb-3">
                 <div style={{ width: '8px', height: '18px', backgroundColor: '#198754', borderRadius: '2px' }}></div>
@@ -144,17 +128,14 @@ axios.post('https://localhost:7021/api/tracker/log', {
               </div>
             </div>
 
-            {/* SECCIÓN DE TARJETAS DE PROYECTOS (ESTRUCTURA DE TU CAPTURA) */}
             <div className="card shadow-sm border-0 p-4 bg-white" style={{ borderRadius: '12px' }}>
               <div className="d-flex align-items-center gap-2 border-bottom pb-3 mb-4">
                 <div style={{ width: '8px', height: '18px', backgroundColor: '#6f42c1', borderRadius: '2px' }}></div>
                 <h3 className="h6 fw-bold text-dark text-uppercase m-0" style={{ letterSpacing: '0.5px' }}>{t('cv.projects')}</h3>
               </div>
               
-              {/* Grilla de Tarjetas Paralelas */}
               <div className="row g-4">
                 
-                {/* Cuadrante Rojo 1: AI ChatHub */}
                 <div className="col-12 col-sm-6">
                   <div className="card h-100 border border-light shadow-sm overflow-hidden" style={{ borderRadius: '8px' }}>
                     <img 
@@ -178,7 +159,6 @@ axios.post('https://localhost:7021/api/tracker/log', {
                   </div>
                 </div>
 
-                {/* Cuadrante Rojo 2: Dashboard */}
                 <div className="col-12 col-sm-6">
                   <div className="card h-100 border border-light shadow-sm overflow-hidden" style={{ borderRadius: '8px' }}>
                     <img 
@@ -202,14 +182,6 @@ axios.post('https://localhost:7021/api/tracker/log', {
                   </div>
                 </div>
 
-                {/* Separador inferior para SignalR */}
-                <div className="col-12 text-center py-3 bg-light rounded border border-dashed border-secondary border-opacity-25 mt-4" style={{ borderStyle: 'dashed' }}>
-                  <span className="text-muted fw-semibold small d-inline-flex align-items-center gap-2" style={{ fontSize: '0.8rem' }}>
-                    <span className="spinner-grow spinner-grow-sm text-primary" role="status" style={{ width: '8px', height: '8px' }}></span>
-                    [ ChatBox Inteligente con SignalR & Ollama - Próximo Sprint ]
-                  </span>
-                </div>
-
               </div>
             </div>
 
@@ -218,7 +190,6 @@ axios.post('https://localhost:7021/api/tracker/log', {
 
       </div>
 
-      {/* 3. PIE DE PÁGINA */}
       <footer className="bg-dark text-white text-center py-4 mt-auto" style={{ borderTop: '1px solid #2d3238' }}>
         <div className="container">
           <p className="small mb-1 fw-semibold">&copy; 2026 Full Stack Portfolio. All rights reserved.</p>
@@ -226,22 +197,6 @@ axios.post('https://localhost:7021/api/tracker/log', {
             GDPR Compliant Analytics System actively logging to secure PostgreSQL instance via Kestrel API.
           </p>
         </div>
-
-
-
-        {/* BLOQUE DE MAPA COMPLEMENTARIO: Visualización de telemetría de reclutadores en tiempo real */}
-<div className="container my-4">
-  <div className="card shadow-sm border-0 p-4 bg-white" style={{ borderRadius: '12px' }}>
-    <h3 className="h6 fw-bold text-dark text-uppercase mb-3">// Localización de Accesos Recientes</h3>
-    <p className="text-muted small mb-3">Mapeo geográfico de terminales de reclutamiento basado en la telemetría de IP de Kestrel.</p>
-    
-    {/* El contenedor del mapa dinámico se integrará aquí para pintar los pines de Torino o Berlín */}
-    <div style={{ height: '300px', backgroundColor: '#e9ecef', borderRadius: '8px' }} className="d-flex align-items-center justify-content-center border">
-      <span className="text-secondary small fw-semibold">🔄 Conectando con el visor de mapas interactivo...</span>
-    </div>
-  </div>
-</div>
-
       </footer>
 
     </div>

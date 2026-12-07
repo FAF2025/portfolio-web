@@ -28,12 +28,13 @@ export function LangProvider({ children }: { children: ReactNode }) {
  const[locale, setLocale]= useState<LanguageType>(()=>{
 const savedLanguage =localStorage.getItem('portfolio_lang');
 //return (savedLanguage === 'it' || savedLanguage === 'de') ? savedLanguage:'it';
-
+//esto es para que si no hay nada en el localstorage se ponga por defecto en español
 return (savedLanguage === 'es' || savedLanguage === 'en' || savedLanguage === 'it') 
   ? (savedLanguage as LanguageType) 
   : 'es';
 
  });
+
 
   const changeLanguage = (lang: LanguageType) => {
     setLocale(lang);
