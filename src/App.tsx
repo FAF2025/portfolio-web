@@ -1,24 +1,24 @@
-import { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+//import { useEffect } from 'react';
+//import { useSearchParams } from 'react-router-dom';
+//import axios from 'axios';
 import { useLang } from './context/LangContext';
 
 function App() {
-  const [searchParams] = useSearchParams();
+  // const [searchParams] = useSearchParams();
   const { t, changeLanguage, locale } = useLang();
 
-  useEffect(() => {
-    const trackingToken = searchParams.get('ref');
-    if (trackingToken) {
-      localStorage.setItem('cv_tracker_token', trackingToken);
+  // useEffect(() => {
+  //   const trackingToken = searchParams.get('ref');
+  //   if (trackingToken) {
+  //     localStorage.setItem('cv_tracker_token', trackingToken);
       
-      axios.post('https://localhost:7021/api/tracker/log', {
-        refParam: trackingToken
-      })
-        .then(response => console.log('Tracking exitoso:', response.data))
-        .catch(error => console.error('Error tracking:', error));
-     }
-  }, [searchParams]);
+  //     axios.post('https://localhost:7021/api/tracker/log', {
+  //       refParam: trackingToken
+  //     })
+  //       .then(response => console.log('Tracking exitoso:', response.data))
+  //       .catch(error => console.error('Error tracking:', error));
+  //    }
+  // }, [searchParams]);
 
   return (
     <div className="bg-light min-vh-100 d-flex flex-column" style={{ fontFamily: '"Segoe UI", Roboto, Helvetica, Arial, sans-serif' }}>
